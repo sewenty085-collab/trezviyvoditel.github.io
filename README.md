@@ -20,13 +20,14 @@
 
 Для переноса на хостинг его корнем должен стать каталог `public`. Каталог `private` должен лежать рядом с ним за пределами открытой папки сайта. Если хостинг использует Apache, сохраните файл `public/.htaccess`.
 
-В `private/settings.local.php` можно задать настройки для хостинга. Создайте этот файл рядом с `settings.php` и замените демонстрационные значения на свои. Адрес получателя `snapok@bk.ru` уже задан в `settings.php`.
+В `private/settings.local.php` можно задать настройки для хостинга. Создайте этот файл рядом с `settings.php` и замените демонстрационные значения на свои. Адрес для заявок задаётся в `mail_to`.
 
 ```php
 <?php
 return [
     'site_url' => 'https://example.com',
     'mail_from' => 'orders@example.com',
+    'mail_to' => 'manager@example.com',
     'mail_enabled' => true,
     'metrica_id' => '',
     'operator' => '',
