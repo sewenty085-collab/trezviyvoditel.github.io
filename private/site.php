@@ -27,15 +27,11 @@ function icon(string $name, string $class = ''): void
     printf('<svg class="icon %s" aria-hidden="true"><use href="/assets/icons.svg#%s"/></svg>', h($class), h($name));
 }
 
-function price(int $amount): string
-{
-    return str_replace(' ', "\u{202F}", number_format($amount, 0, ',', ' ')) . "\u{00A0}₽";
-}
-
 function priced_text(string $text): string
 {
     global $content;
-    return str_replace('{driverPrice}', price($content['driver']['price']), $text);
+    $amount = number_format($content['driver']['price'], 0, ',', "\u{202F}");
+    return str_replace('{driverRate}', "от {$amount}\u{00A0}₽ в час", $text);
 }
 
 function page_schema(string $pagePath): array
@@ -47,7 +43,7 @@ function page_schema(string $pagePath): array
     $websiteId = $home . '#website';
     $provider = [
         '@type' => 'Organization', '@id' => $providerId, 'name' => $content['name'], 'url' => $home,
-        'logo' => $siteUrl . '/assets/pilot-mark.svg', 'telephone' => $content['phone'],
+        'logo' => $siteUrl . '/assets/driver-mark.svg', 'telephone' => $content['phone'],
         'sameAs' => [$contacts['telegram']],
     ];
     $services = [
@@ -56,7 +52,7 @@ function page_schema(string $pagePath): array
             'url' => $siteUrl . SERVICE_PATHS['driver'], 'name' => $content['driver']['pageHeading'],
             'areaServed' => ['Москва', 'Московская область'], 'provider' => ['@id' => $providerId],
             'offers' => ['@type' => 'Offer', 'priceSpecification' => [
-                '@type' => 'UnitPriceSpecification', 'price' => $content['driver']['price'],
+                '@type' => 'UnitPriceSpecification', 'minPrice' => $content['driver']['price'],
                 'priceCurrency' => 'RUB', 'unitCode' => 'HUR',
             ]],
         ],
@@ -124,7 +120,7 @@ function page_head(string $pagePath = '/'): void
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#10100f">
+  <meta name="theme-color" content="#10161f">
   <title><?= h($title) ?></title>
   <meta name="description" content="<?= h($description) ?>">
   <?php if ($canonical !== ''): ?>
@@ -148,7 +144,7 @@ function page_head(string $pagePath = '/'): void
   <script type="application/ld+json" nonce="<?= h($nonce) ?>"><?= json_encode(page_schema($pagePath), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_THROW_ON_ERROR) ?></script>
     <?php endif; ?>
   <?php endif; ?>
-  <link rel="icon" href="/assets/pilot-mark.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/driver-mark.svg" type="image/svg+xml">
   <link rel="preload" href="/assets/manrope-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/site.css">
   <script type="module" src="/assets/site.js"></script>
@@ -161,7 +157,7 @@ function brand(): void
     global $content;
     ?>
     <a class="brand" href="/" aria-label="<?= h($content['name']) ?>, главная">
-      <img src="/assets/pilot-mark.svg" alt="" width="42" height="42">
+      <img src="/assets/driver-mark.svg" alt="" width="42" height="42">
       <span><?= h($content['name']) ?></span>
     </a>
     <?php

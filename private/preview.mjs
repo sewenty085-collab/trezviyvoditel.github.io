@@ -23,7 +23,7 @@ async function servesPilot() {
 }
 
 function showAddress() {
-  console.log('Трезвый пилот: ' + url);
+  console.log('Трезвый водитель — ' + url);
   if (process.argv.includes('--open') && process.platform === 'win32') {
     const browser = spawn('rundll32.exe', ['url.dll,FileProtocolHandler', url], { windowsHide: true, detached: true, stdio: 'ignore' });
     browser.on('error', () => console.log('Откройте адрес в браузере.'));

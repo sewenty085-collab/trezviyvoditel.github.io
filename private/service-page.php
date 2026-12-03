@@ -33,14 +33,14 @@ page_head(SERVICE_PATHS[$serviceKey]);
     </div>
     <figure class="detail-photo">
       <img src="/assets/<?= h($photo) ?>.webp" srcset="/assets/<?= h($photo) ?>-720.webp 720w, /assets/<?= h($photo) ?>.webp <?= $photoWidth ?>w"
-        sizes="(max-width: 720px) calc(100vw - 38px), 45vw" alt="<?= h($service['imageAlt']) ?>" width="<?= $photoWidth ?>" height="<?= $isDriver ? 694 : 676 ?>" fetchpriority="high" data-motion-photo>
+        sizes="(max-width: 600px) calc(100vw - 38px), (max-width: 760px) 90vw, 45vw" alt="<?= h($service['imageAlt']) ?>" width="<?= $photoWidth ?>" height="<?= $isDriver ? 694 : 676 ?>" fetchpriority="high" data-motion-photo>
     </figure>
   </section>
 
   <section class="situations" aria-labelledby="detail-uses-title">
     <div class="section wrap section-split" data-motion-group>
       <div class="section-head" data-motion-item>
-        <h2 id="detail-uses-title"><?= $isDriver ? 'Когда заказывают водителя' : 'Какие перегоны организуем' ?></h2>
+        <h2 id="detail-uses-title"><?= $isDriver ? 'Когда нужен трезвый водитель' : 'Какие перегоны организуем' ?></h2>
         <?php if (!$isDriver): ?><p><?= h($service['audience']) ?></p><?php endif; ?>
       </div>
       <?php detail_rows($service['situations']); ?>
@@ -62,7 +62,7 @@ page_head(SERVICE_PATHS[$serviceKey]);
       </div>
       <div class="detail-rate-action" data-motion-item>
         <?php if ($isDriver): ?>
-          <strong class="price-amount"><?= h(price($service['price'])) ?> <small>/ час</small></strong>
+          <strong class="price-amount"><?= h(priced_text('{driverRate}')) ?></strong>
         <?php else: ?>
           <strong class="price-amount price-text"><?= h($service['price']) ?></strong>
         <?php endif; ?>

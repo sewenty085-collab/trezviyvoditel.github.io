@@ -12,60 +12,53 @@ page_head();
 <?php site_header(true); ?>
 <main id="main" tabindex="-1">
   <section class="hero" aria-labelledby="hero-title" data-motion-hero>
-    <picture class="hero-photo">
-      <img src="/assets/hero-1280.webp" srcset="/assets/hero-800.webp 800w, /assets/hero-1280.webp 1280w, /assets/hero-1640.webp 1640w" sizes="100vw"
-        alt="<?= h($hero['imageAlt']) ?>" width="1640" height="924" fetchpriority="high" data-motion-photo>
-    </picture>
     <div class="wrap hero-inner">
       <div class="hero-copy">
-        <p class="eyebrow hero-location" data-motion-item><?= h($content['region']) ?></p>
-        <h1 id="hero-title" data-motion-item>
-          <span><?= h($hero['heading'][0]) ?></span>
-          <span class="hero-accent"><?= h($hero['heading'][1]) ?></span>
-        </h1>
+        <h1 id="hero-title" data-motion-item><?= h($hero['heading']) ?></h1>
         <p class="hero-subtitle" data-motion-item><?= h($hero['subtitle']) ?></p>
         <p class="hero-description" data-motion-item><?= h($hero['description']) ?></p>
+        <ul class="hero-facts" data-motion-item>
+          <li><?= h(priced_text('{driverRate}')) ?></li>
+          <li><?= h($content['hours']) ?></li>
+        </ul>
         <div class="hero-actions" data-motion-item>
           <a class="button button-gold" href="#order" data-order="driver">Заказать водителя</a>
           <a class="button button-line" href="<?= h($contacts['phone']) ?>" data-goal="phone_click" data-motion-icon><?php icon('phone'); ?> Позвонить</a>
-          <a class="button button-quiet" href="<?= h($contacts['whatsapp']) ?>" target="_blank" rel="noopener noreferrer" data-goal="whatsapp_click" data-motion-icon>
+          <a class="button button-line" href="<?= h($contacts['whatsapp']) ?>" target="_blank" rel="noopener noreferrer" data-goal="whatsapp_click" data-motion-icon>
             <?php icon('whatsapp'); ?> WhatsApp
           </a>
         </div>
       </div>
+      <picture class="hero-photo">
+        <img src="/assets/hero-1280.webp" srcset="/assets/hero-800.webp 800w, /assets/hero-1280.webp 1280w, /assets/hero-1640.webp 1640w"
+          sizes="(max-width: 600px) calc(100vw - 38px), (max-width: 760px) 90vw, 45vw" alt="<?= h($hero['imageAlt']) ?>" width="1640" height="1094"
+          fetchpriority="high" data-motion-photo>
+      </picture>
     </div>
   </section>
 
-  <div class="facts">
-    <dl class="wrap facts-grid">
-      <div>
-        <dt>Часы работы</dt>
-        <dd><?= h($content['hoursShort']) ?></dd>
+  <section class="situations" id="when-to-order" aria-labelledby="situations-title">
+    <div class="wrap section section-split" data-motion-group>
+      <div class="section-head" data-motion-item>
+        <h2 id="situations-title">Когда нужен трезвый водитель</h2>
+        <p>Подаём водителя по вашему адресу в Москве и Московской области.</p>
       </div>
-      <div>
-        <dt>Трезвый водитель</dt>
-        <dd><?= h(price($driver['price'])) ?> <small>/ час</small></dd>
-      </div>
-      <div>
-        <dt>Заказ заранее</dt>
-        <dd>На нужное время</dd>
-      </div>
-    </dl>
-  </div>
+      <?php detail_rows($driver['situations']); ?>
+    </div>
+  </section>
 
   <section class="section wrap services" id="services" aria-labelledby="services-title">
-    <div class="section-head services-heading" data-motion-group>
-      <h2 id="services-title" data-motion-item>Водитель для поездки<br>и <em>для перегона</em></h2>
-      <p data-motion-item>В городе водитель отвезёт вас на вашей машине. Между городами и странами мы организуем доставку автомобиля отдельно.</p>
+    <div class="section-head" data-motion-group>
+      <h2 id="services-title" data-motion-item>Услуги</h2>
     </div>
     <article class="service-feature" id="driver" data-motion-group>
       <div class="feature-photo" data-motion-item>
         <img class="driver-photo" src="/assets/driver.webp" srcset="/assets/driver-720.webp 720w, /assets/driver.webp 1040w"
-          sizes="(max-width: 720px) calc(100vw - 38px), 49vw" alt="<?= h($driver['imageAlt']) ?>" width="1040" height="694" loading="lazy" decoding="async" data-motion-photo>
+          sizes="(max-width: 600px) calc(100vw - 38px), (max-width: 760px) 90vw, 49vw" alt="<?= h($driver['imageAlt']) ?>" width="1040" height="694" loading="lazy" decoding="async" data-motion-photo>
       </div>
       <div class="feature-copy" data-motion-item>
-        <p class="eyebrow">Трезвый водитель · Москва и область</p>
-        <h3><?= h($driver['heading']) ?></h3>
+        <p class="eyebrow">Москва и Московская область</p>
+        <h3><?= h($driver['title']) ?></h3>
         <p><?= h($driver['description']) ?></p>
         <a class="text-link" href="<?= h(SERVICE_PATHS['driver']) ?>">Подробнее о трезвом водителе</a>
       </div>
@@ -73,11 +66,11 @@ page_head();
     <article class="service-feature service-feature-reverse" id="transfer" data-motion-group>
       <div class="feature-photo" data-motion-item>
         <img class="transfer-photo" src="/assets/transfer.webp" srcset="/assets/transfer-720.webp 720w, /assets/transfer.webp 1200w"
-          sizes="(max-width: 720px) calc(100vw - 38px), 49vw" alt="<?= h($transfer['imageAlt']) ?>" width="1200" height="676" loading="lazy" decoding="async" data-motion-photo>
+          sizes="(max-width: 600px) calc(100vw - 38px), (max-width: 760px) 90vw, 49vw" alt="<?= h($transfer['imageAlt']) ?>" width="1200" height="676" loading="lazy" decoding="async" data-motion-photo>
       </div>
       <div class="feature-copy" data-motion-item>
-        <p class="eyebrow">Перегон · Россия и страны СНГ</p>
-        <h3>Доставим автомобиль в другой город</h3>
+        <p class="eyebrow">Россия и страны СНГ</p>
+        <h3><?= h($transfer['title']) ?></h3>
         <p><?= h($transfer['description']) ?></p>
         <p class="service-audience"><?= h($transfer['audience']) ?></p>
         <a class="text-link" href="<?= h(SERVICE_PATHS['transfer']) ?>">Подробнее о перегоне автомобилей</a>
@@ -85,20 +78,9 @@ page_head();
     </article>
   </section>
 
-  <section class="situations" id="when-to-order" aria-labelledby="situations-title">
-    <div class="wrap section section-split" data-motion-group>
-      <div class="section-head" data-motion-item>
-        <p class="eyebrow">Поездки на вашем автомобиле</p>
-        <h2 id="situations-title">Когда нужен <em>водитель</em></h2>
-      </div>
-      <?php detail_rows($driver['situations']); ?>
-    </div>
-  </section>
-
   <section class="section wrap section-split process" id="how" aria-labelledby="how-title" data-motion-group>
     <div class="section-head" data-motion-item>
       <h2 id="how-title">Как заказать водителя</h2>
-      <p>Свяжитесь с нами, когда знаете, откуда и куда нужно ехать.</p>
       <a class="text-link" href="#order" data-order="driver">К форме заказа</a>
     </div>
     <ol class="steps">
@@ -115,11 +97,11 @@ page_head();
     <div class="wrap section section-split" data-motion-group>
       <div class="section-head" data-motion-item>
         <p class="eyebrow">Почему выбирают нас</p>
-        <h2 id="coverage-title">Куда мы <em>выезжаем</em></h2>
-        <p>Подбираем водителя из собственной команды. Работаем с частными и корпоративными клиентами.</p>
+        <h2 id="coverage-title">География работы</h2>
+        <p>У нас своя команда водителей. Принимаем заказы от частных клиентов и компаний.</p>
       </div>
       <div class="coverage-list">
-        <article data-motion-item><h3>Москва и Московская область</h3><p>Подаём трезвого водителя по вашему адресу и везём до согласованной точки. Заказы принимаем круглосуточно.</p></article>
+        <article data-motion-item><h3>Москва и Московская область</h3><p>Трезвого водителя можно заказать круглосуточно. Укажите адрес подачи и пункт назначения.</p></article>
         <article data-motion-item><h3>Россия и страны СНГ</h3><p>Согласуем маршрут, сроки и передачу автомобиля. Для автосалона или компании можем организовать несколько перегонов.</p></article>
       </div>
     </div>
@@ -132,7 +114,7 @@ page_head();
     <div class="price-list">
       <article class="price-row" data-motion-item>
         <div><h3><?= h($driver['title']) ?></h3><p><?= h($driver['priceNote']) ?></p></div>
-        <p class="price-amount"><?= h(price($driver['price'])) ?> <small>/ час</small></p>
+        <p class="price-amount"><?= h(priced_text('{driverRate}')) ?></p>
         <a class="text-link" href="#order" data-order="driver">Заказать водителя</a>
       </article>
       <article class="price-row" data-motion-item>
@@ -146,8 +128,8 @@ page_head();
   <section class="reviews" id="reviews" aria-labelledby="reviews-title">
     <div class="wrap reviews-inner" data-motion-group>
       <div data-motion-item>
-        <h2 id="reviews-title">Отзывы <em>клиентов</em></h2>
-        <p>Отзывы о поездках доступны в объявлении услуги на Авито.</p>
+        <h2 id="reviews-title">Отзывы клиентов</h2>
+        <p>Отзывы о поездках можно прочитать в нашем объявлении на Авито.</p>
       </div>
       <a class="button button-line" href="<?= h($content['reviewsUrl']) ?>" target="_blank" rel="noopener noreferrer" data-goal="avito_reviews_click" data-motion-item>Читать отзывы на Авито</a>
     </div>
