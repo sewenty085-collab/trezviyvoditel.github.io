@@ -5,15 +5,15 @@ import { Field, FieldDescription, FieldError, FieldGroup, FieldLabel, FieldLegen
 const serviceLabels = { driver: 'Трезвый водитель', transfer: 'Перегон автомобилей' };
 const definitions = {
   driver: [
-    { name: 'name', label: 'Имя', placeholder: 'Как к вам обращаться', autoComplete: 'section-driver name', min: 2, max: 80 },
+    { name: 'name', label: 'Имя', placeholder: 'Как к Вам обращаться', autoComplete: 'section-driver name', min: 2, max: 80 },
     { name: 'phone', label: 'Телефон', placeholder: '+7 (___) ___-__-__', type: 'tel', autoComplete: 'section-driver tel', max: 40 },
     { name: 'origin', label: 'Адрес подачи', placeholder: 'Город, улица и дом', min: 3, max: 180 },
     { name: 'destination', label: 'Адрес назначения', placeholder: 'Город, улица и дом', min: 3, max: 180 },
-    { name: 'when', label: 'Дата и время по Москве', type: 'datetime-local', wide: true, optional: true, hint: 'Оставьте поле пустым, если водитель нужен как можно скорее.' },
+    { name: 'when', label: <>Дата и время по <strong className="accent">Москве</strong></>, type: 'datetime-local', wide: true, optional: true, hint: 'Оставьте поле пустым, если водитель нужен как можно скорее.' },
   ],
   transfer: [
     { name: 'vehicle', label: 'Марка и модель автомобиля', placeholder: 'Например, Mercedes-Benz E‑класс', min: 2, max: 120, wide: true },
-    { name: 'origin', label: 'Город отправления', placeholder: 'Например, Москва', min: 2, max: 120 },
+    { name: 'origin', label: 'Город отправления', placeholder: 'Например, Тула', min: 2, max: 120 },
     { name: 'destination', label: 'Город назначения', placeholder: 'Например, Казань', min: 2, max: 120 },
     { name: 'when', label: 'Желаемая дата', type: 'date' },
     { name: 'phone', label: 'Телефон для связи', placeholder: '+7 (___) ___-__-__', type: 'tel', autoComplete: 'section-transfer tel', max: 40 },
@@ -50,7 +50,7 @@ function validate(service, fields) {
     } else if (field.min && [...value].length < field.min) {
       errors[field.name] = 'Укажите не менее ' + field.min + ' символов.';
     } else if (field.name === 'when' && value < currentDateLimit(field.type)) {
-      errors[field.name] = field.type === 'date' ? 'Укажите сегодняшнюю или будущую дату.' : 'Укажите текущее или будущее время по Москве.';
+      errors[field.name] = field.type === 'date' ? 'Укажите сегодняшнюю или будущую дату.' : 'Укажите текущее или будущее время.';
     }
   }
   if (!fields.accept) errors.accept = 'Подтвердите согласие для отправки заявки.';
@@ -160,7 +160,7 @@ function OrderForm({ section, phone }) {
       setFeedback({
         message: result.preview
           ? 'Тестовая заявка принята. Доставка письма включается при подключении почты на хостинге.'
-          : 'Заявка отправлена. Менеджер свяжется с вами по указанному номеру.',
+          : 'Заявка отправлена. Менеджер свяжется с Вами по указанному номеру.',
         error: false,
         fields: {},
       });
@@ -180,7 +180,7 @@ function OrderForm({ section, phone }) {
         {Object.entries(serviceLabels).map(([key, label]) => (
           <label key={key}>
             <input type="radio" name="service" value={key} checked={service === key} onChange={() => chooseService(key)} />
-            {label}
+            {key === 'transfer' ? <strong className="accent">{label}</strong> : label}
           </label>
         ))}
       </FieldSet>
@@ -206,7 +206,7 @@ function OrderForm({ section, phone }) {
           <FieldError className="consent-note" id="order-accept-error">{feedback.fields.accept}</FieldError>
         </div>
       </FieldSet>
-      <button className="button button-gold submit-order" type="submit" disabled={pending}>
+      <button className="button button-emerald submit-order" type="submit" disabled={pending}>
         {pending ? 'Отправляем заявку…' : 'Отправить заявку'}
       </button>
       <p className={feedback.error ? 'form-message is-error' : 'form-message'} role="status">{feedback.message}</p>

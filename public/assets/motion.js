@@ -18,14 +18,14 @@ export function startMotion() {
         animate(items, {
           opacity: [hero ? .76 : .52, 1],
           y: [hero ? (narrow ? 22 : 38) : (narrow ? 16 : 30), 0],
-          delay: stagger(hero ? 135 : 90),
-          duration: hero ? 1500 : 1250,
-          ease,
+          delay: stagger(hero ? 160 : 135),
+          duration: hero ? 2100 : 1900,
+          ease: 'outCubic',
         });
       }
       if (photo) {
         animate(photo, {
-          scale: [hero ? (narrow ? 1.05 : 1.085) : 1.045, 1],
+          scale: [hero ? (narrow ? 1.025 : 1.04) : 1.045, 1],
           duration: hero ? 3200 : 2100,
           ease,
         });
@@ -61,7 +61,7 @@ export function startMotion() {
 
   document.addEventListener('click', (event) => {
     if (!(event.target instanceof Element)) return;
-    const button = event.target.closest('.button-gold');
+    const button = event.target.closest('.button-emerald');
     if (button && !button.matches(':disabled')) {
       scope.addOnce(() => animate(button, { scale: [.96, 1], duration: 550, ease }));
     }

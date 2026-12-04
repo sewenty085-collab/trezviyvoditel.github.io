@@ -22,6 +22,14 @@ function h(string|int $text): string
     return htmlspecialchars((string) $text, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
+function emphasize(string $text): string
+{
+    $places = 'Москв(?:а|е|у|ы|ой)|Московск(?:ая|ой|ую) област(?:ь|и|ью)|МО|Росси(?:я|и|ю|ей)|СНГ';
+    $services = 'стоимост(?:ь|и) услуг[аи]?|перегон(?:а|у|е|ом)? автомобил(?:я|ей)|корпоративн[а-яё]+';
+    $escaped = h($text);
+    return preg_replace('/(?<!\p{L})(?:' . $places . '|' . $services . ')(?!\p{L})/iu', '<strong class="accent">$0</strong>', $escaped) ?? $escaped;
+}
+
 function icon(string $name, string $class = ''): void
 {
     printf('<svg class="icon %s" aria-hidden="true"><use href="/assets/icons.svg#%s"/></svg>', h($class), h($name));
@@ -171,9 +179,8 @@ function site_header(bool $home, ?string $service = null): void
     $orderService = $service ?? 'driver';
     $navigation = [
         $prefix . '#services' => 'Услуги',
-        ($service !== null ? '#prepare' : $prefix . '#how') => 'Как заказать',
-        ($service !== null ? '#service-cost' : $prefix . '#prices') => 'Стоимость',
         $prefix . '#reviews' => 'Отзывы',
+        ($service !== null ? '#faq' : $prefix . '#faq') => 'Частые вопросы',
         '#contacts' => 'Контакты',
     ];
     ?>
@@ -190,7 +197,7 @@ function site_header(bool $home, ?string $service = null): void
           <a class="topbar-phone" href="<?= h($contacts['phone']) ?>" aria-label="Позвонить <?= h($content['phoneText']) ?>" data-goal="phone_click" data-motion-icon>
             <?php icon('phone'); ?><span><?= h($content['phoneText']) ?></span>
           </a>
-          <a class="button button-line topbar-order" href="<?= h($orderLink) ?>" data-order="<?= h($orderService) ?>">Заказать</a>
+          <a class="button button-emerald topbar-order" href="<?= h($orderLink) ?>" data-order="<?= h($orderService) ?>">Заказать</a>
         </div>
         <details class="mobile-nav">
           <summary aria-label="Меню сайта"><?php icon('menu', 'menu-icon'); ?><?php icon('close', 'close-icon'); ?></summary>
@@ -228,8 +235,8 @@ function site_footer(bool $home, ?string $service = null): void
           </div>
           <dl class="footer-coverage">
             <div><dt>Время работы</dt><dd><?= h($content['hours']) ?></dd></div>
-            <div><dt>Трезвый водитель</dt><dd><?= h($content['region']) ?></dd></div>
-            <div><dt>Перегон автомобилей</dt><dd>Россия и страны СНГ</dd></div>
+            <div><dt>Трезвый водитель</dt><dd><?= emphasize($content['region']) ?></dd></div>
+            <div><dt><?= emphasize('Перегон автомобилей') ?></dt><dd><?= emphasize('Москва и МО, Россия и СНГ') ?></dd></div>
           </dl>
         </div>
         <div class="footer-base">
@@ -240,7 +247,7 @@ function site_footer(bool $home, ?string $service = null): void
       </div>
     </footer>
     <div class="mobile-actions">
-      <a class="button button-gold" href="<?= h($orderLink) ?>" data-order="<?= h($orderService) ?>"><?= h($orderLabel) ?></a>
+      <a class="button button-emerald" href="<?= h($orderLink) ?>" data-order="<?= h($orderService) ?>"><?= h($orderLabel) ?></a>
       <a class="button button-line" href="<?= h($contacts['phone']) ?>" data-goal="phone_click"><?php icon('phone'); ?> Позвонить</a>
     </div>
     <?php

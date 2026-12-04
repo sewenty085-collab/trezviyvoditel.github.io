@@ -14,7 +14,7 @@
 2. Фотографии находятся в `public/assets`. При замене обновите все размеры нужного снимка. Для первого экрана используются `hero-800.webp`, `hero-1280.webp` и `hero-1640.webp`. Для услуг есть `driver.webp`, `driver-720.webp`, `transfer.webp` и `transfer-720.webp`. Файлы `social-*.jpg` размером 1200 × 630 пикселей используются для предпросмотра в мессенджерах. Значок находится в `public/assets/driver-mark.svg`.
 3. Сохраните изменения и обновите страницу. При замене фотографии под прежним именем может потребоваться Ctrl+F5.
 
-Фотографии на сайте используются по [лицензии Unsplash](https://unsplash.com/license). [Чёрный BMW — Arteum.ro](https://unsplash.com/photos/black-bmw-sedan-KiTalJFRkcg) · [Салон Mercedes-Benz — Haberdoedas](https://unsplash.com/photos/mercedes-benz-car-interior-with-leather-steering-wheel-GuO6CrBYABU) · [Машина на лесной дороге — Othman Alghanmi](https://unsplash.com/photos/black-mercedes-benz-sedan-on-forest-road-mLJtdTgdTfs).
+Фотографии на сайте используются по [лицензии Unsplash](https://unsplash.com/license). [Mercedes-Benz на лесной дороге — Othman Alghanmi](https://unsplash.com/photos/black-mercedes-benz-sedan-on-forest-road-mLJtdTgdTfs) · [Салон Mercedes-Benz — Haberdoedas](https://unsplash.com/photos/mercedes-benz-car-interior-with-leather-steering-wheel-GuO6CrBYABU).
 
 ## Как работает заказ
 
